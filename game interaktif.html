@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Petualangan Lala Menjaga Bumi</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(to bottom,#a8e6cf,#dcedc1);
+}
+
+/* ================= RESPONSIVE PAGE ================= */
+
+.page{
+    width:100%;
+    min-height:100vh;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    animation:fade 1s;
+}
+
+.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* ================= TEXT ================= */
+
+h1{
+    color:#2e7d32;
+    font-size:clamp(28px,6vw,52px);
+    margin-bottom:15px;
+}
+
+h2{
+    color:#ff7043;
+    margin-bottom:15px;
+    font-size:clamp(20px,4vw,34px);
+}
+
+p{
+    font-size:clamp(16px,2.5vw,22px);
+    line-height:1.6;
+}
+
+/* ================= STORY BOX ================= */
+
+.story-box{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    width:100%;
+    max-width:850px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    margin-bottom:20px;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    padding:15px 28px;
+    border:none;
+    border-radius:18px;
+    background:#43a047;
+    color:white;
+    font-size:clamp(16px,2.5vw,22px);
+    cursor:pointer;
+    transition:0.3s;
+    width:auto;
+    max-width:90%;
+}
+
+button:hover{
+    background:#2e7d32;
+    transform:scale(1.05);
+}
+
+/* ================= INTERACTIVE ================= */
+
+.interactive{
+    margin-top:20px;
+    width:100%;
+    max-width:700px;
+}
+
+.option{
+    background:#fff3cd;
+    margin:12px 0;
+    padding:16px;
+    border-radius:18px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:clamp(16px,2.5vw,22px);
+    width:100%;
+}
+
+.option:hover{
+    background:#ffe082;
+    transform:scale(1.03);
+}
+
+/* ================= CHARACTER ================= */
+
+.character{
+    font-size:clamp(60px,12vw,110px);
+    margin:15px;
+}
+
+/* ================= SUCCESS TEXT ================= */
+
+.success{
+    color:green;
+    font-size:clamp(18px,3vw,28px);
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.hidden{
+    display:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:600px){
+
+    body{
+        overflow:auto;
+    }
+
+    .page{
+        padding:15px;
+    }
+
+    .story-box{
+        padding:18px;
+        border-radius:20px;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+/* ================= TABLET ================= */
+
+@media (min-width:601px) and (max-width:1024px){
+
+    .story-box{
+        width:95%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN COVER -->
+<div class="page active" id="page0">
+
+    <div class="character">🌿🌎🌸</div>
+
+    <h1>Petualangan Lala Menjaga Bumi</h1>
+
+    <h2>Belajar Menjaga Alam dengan Ceria dan Menyenangkan</h2>
+
+    <div class="story-box">
+        <p><b>Tema:</b> Alam dan Lingkungan</p>
+        <p><b>Usia:</b> PAUD / TK</p>
+        <p><b>Durasi:</b> 45-60 Menit</p>
+    </div>
+
+    <button onclick="nextPage(1)">▶ Mulai Cerita</button>
+
+</div>
+
+<!-- HALAMAN 1 -->
+<div class="page" id="page1">
+
+    <div class="character">🌸🦋🌳</div>
+
+    <div class="story-box">
+
+        <h2>HALAMAN 1</h2>
+
+        <p>
+            Pagi hari yang cerah, Lala berjalan menuju taman.
+            Ia melihat bunga-bunga cantik dan kupu-kupu berwarna-warni.
+        </p>
+
+        <br>
+
+        <p><b>👧 Lala:</b> "Wah! Tamannya indah sekali!"</p>
+
+        <br>
+
+        <p><b>Interaktif:</b> Pilih warna bunga yang kamu lihat!</p>
+
+    </div>
+
+    <div class="interactive">
+        <div class="option" onclick="correct(1)">🌸 Merah</div>
+        <div class="option" onclick="correct(1)">🌼 Kuning</div>
+        <div class="option" onclick="correct(1)">🌷 Ungu</div>
+    </div>
+
+    <p id="success1" class="success hidden">
+        Hebat! 🌟
+    </p>
+
+</div>
+
+<!-- HALAMAN 2 -->
+<div class="page" id="page2">
+
+    <div class="character">🗑️🐰🍂</div>
+
+    <div class="story-box">
+
+        <h2>HALAMAN 2</h2>
+
+        <p>
+            Tiba-tiba Lala melihat sampah berserakan di taman.
+            Burung dan kelinci terlihat sedih.
+        </p>
+
+        <br>
+
+        <p><b>🐰 Kelinci:</b> "Lingkunganku jadi kotor..."</p>
+        <p><b>👧 Lala:</b> "Ayo kita bersihkan bersama!"</p>
+
+        <br>
+
+        <p><b>Interaktif:</b> Apakah membuang sampah sembarangan itu baik?</p>
+
+    </div>
+
+    <div class="interactive">
+        <div class="option" onclick="wrong()">😊 Baik</div>
+        <div class="option" onclick="correct(2)">❌ Tidak Baik</div>
+    </div>
+
+    <p id="success2" class="success hidden">
+        Benar! Kita harus menjaga kebersihan 🌿
+    </p>
+
+</div>
+
+<!-- HALAMAN 3 -->
+<div class="page" id="page3">
+
+    <div class="character">🧹♻️🗑️</div>
+
+    <div class="story-box">
+
+        <h2>HALAMAN 3</h2>
+
+        <p>
+            Lala dan teman-temannya memungut sampah.
+            Mereka memasukkan sampah ke tempat sampah warna-warni.
+        </p>
+
+        <br>
+
+        <p><b>👦 Teman:</b> "Sampah harus dibuang pada tempatnya!"</p>
+
+        <br>
+
+        <p><b>Interaktif:</b> Klik tempat sampah!</p>
+
+    </div>
+
+    <div class="interactive">
+        <div class="option" onclick="correct(3)">🗑️ Tempat Sampah</div>
+    </div>
+
+    <p id="success3" class="success hidden">
+        Mantap! Taman jadi bersih 🌳
+    </p>
+
+</div>
+
+<!-- HALAMAN 4 -->
+<div class="page" id="page4">
+
+    <div class="character">🌸💧🌱</div>
+
+    <div class="story-box">
+
+        <h2>HALAMAN 4</h2>
+
+        <p>
+            Setelah taman bersih, Lala menanam bunga baru.
+            Semua terlihat senang dan bahagia.
+        </p>
+
+        <br>
+
+        <p><b>🌸 Bunga:</b> "Terima kasih sudah merawat alam!"</p>
+
+        <br>
+
+        <p><b>Interaktif:</b> Klik tombol untuk menyiram tanaman!</p>
+
+    </div>
+
+    <button onclick="waterPlant()">💧 Siram Tanaman</button>
+
+    <p id="waterText" class="success hidden">
+        Yeay! Bunganya tumbuh cantik 🌼
+    </p>
+
+</div>
+
+<!-- HALAMAN 5 -->
+<div class="page" id="page5">
+
+    <div class="character">🌈🌳🐦</div>
+
+    <div class="story-box">
+
+        <h2>HALAMAN 5</h2>
+
+        <p>
+            Kini taman menjadi bersih dan indah kembali.
+            Hewan-hewan bermain dengan gembira.
+        </p>
+
+        <br>
+
+        <p><b>👧 Lala:</b> "Aku sayang bumi dan lingkungan!"</p>
+
+        <br>
+
+        <p><b>Interaktif:</b></p>
+
+        <h2>🌿 AKU CINTA LINGKUNGAN! 🌿</h2>
+
+    </div>
+
+    <button onclick="finishGame()">🎉 Selesai</button>
+
+</div>
+
+<!-- HALAMAN AKHIR -->
+<div class="page" id="page6">
+
+    <div class="character">🏆🌿🎉</div>
+
+    <h1>Hebat!</h1>
+
+    <div class="story-box">
+
+        <p>
+            Kamu sudah membantu Lala menjaga lingkungan.
+        </p>
+
+        <br>
+
+        <p>✅ Buang sampah pada tempatnya</p>
+        <p>✅ Menanam pohon dan bunga</p>
+        <p>✅ Menjaga alam tetap bersih</p>
+
+        <br>
+
+        <h2>TERIMA KASIH 🌿</h2>
+
+    </div>
+
+    <button onclick="location.reload()">🔄 Main Lagi</button>
+
+</div>
+
+<script>
+
+function nextPage(page){
+
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    document.getElementById('page'+page).classList.add('active');
+
+}
+
+function correct(page){
+
+    document.getElementById('success'+page).classList.remove('hidden');
+
+    setTimeout(()=>{
+        nextPage(page+1);
+    },2000);
+
+}
+
+function wrong(){
+
+    alert("Yuk coba lagi 😊");
+
+}
+
+function waterPlant(){
+
+    document.getElementById('waterText').classList.remove('hidden');
+
+    setTimeout(()=>{
+        nextPage(5);
+    },2000);
+
+}
+
+function finishGame(){
+
+    nextPage(6);
+
+}
+
+</script>
+
+</body>
+</html>
